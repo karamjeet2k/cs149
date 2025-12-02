@@ -1,0 +1,27 @@
+// user/sleep.c - simple sleep program for xv6
+
+#include "kernel/types.h"
+#include "kernel/stat.h"
+#include "user/user.h"
+
+int
+main(int argc, char *argv[])
+{
+  if (argc != 2) {
+    // print usage on stderr (fd = 2)
+    fprintf(2, "Usage: sleep ticks\n");
+    exit(1);
+  }
+
+  int ticks = atoi(argv[1]);
+
+  if (ticks < 0) {
+    fprintf(2, "sleep: ticks must be non-negative\n");
+    exit(1);
+  }
+
+  sleep(ticks);
+
+  exit(0);
+}
+

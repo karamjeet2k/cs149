@@ -1,0 +1,117 @@
+    1  sudo apt update
+    2  sudo apt install -y wget unzip psmisc strace
+    3  # Go home and set up folders
+    4  cd ~
+    5  mkdir -p ~/Desktop/cs149/wsA
+    6  cd ~/Desktop/cs149
+    7  mkdir -p wsA
+    8  cd wsA
+    9  # Basics
+   10  pwd
+   11  date
+   12  ls -latr
+   13  echo $?
+   14  man ps </dev/null 2>/dev/null || true
+   15  ps aux
+   16  top -bn1
+   17  # Download Linux kernel (big)
+   18  wget https://github.com/torvalds/linux/archive/master.zip || curl -L -o master.zip https://github.com/torvalds/linux/archive/master.zip
+   19  unzip -q master.zip
+   20  cd linux-master
+   21  pwd
+   22  alias l='ls -latr'
+   23  l
+   24  find . -name mem.c
+   25  find . -name mem.c | xargs head -n 5
+   26  find . -name mem.c | xargs grep -n 86 || true
+   27  cd ..
+   28  # Processes
+   29  pwd
+   30  pstree
+   31  ps -a -f -x || ps aux
+   32  ps -a -f -x | more || ps aux | more
+   33  top -bn1
+   34  man kill </dev/null 2>/dev/null || true
+   35  echo $?
+   36  echo $$
+   37  # Pipes, redirects
+   38  cd ~/Desktop/cs149/wsA
+   39  ls | wc
+   40  ls | sort
+   41  ls | sort | wc
+   42  ls -latr /bin/ > a.out
+   43  cat a.out | more
+   44  # System call tracing (Linux)
+   45  strace ls | head -n 20
+   46  # Disk usage
+   47  du -sh .
+   48  df -i
+   49  # Save history for submission
+   50  history > worksheetA.log
+   51  head worksheetA.log
+   52  tail worksheetA.log
+   53  cat worksheetA.log
+   54  # Confirm file exists
+   55  pwd
+   56  ls -latr worksheetA.log
+   57  cs~
+   58  cd~
+   59  cd ~
+   60  mkdir cs149
+   61  cd cs149
+   62  git init
+   63  git clone git://g.csail.mit.edu/xv6-labs-2023
+   64  cd xv6-labs-2023
+   65  make qemu
+   66  sudo apt update
+   67  sudo apt install build-essential gdb gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf qemu-system-misc
+   68  ls
+   69  cd ~/cs149
+   70  git remote add origin https://github.com/karamjeet2k/cs149.git
+   71  git config --global user.email karamjeet.kaur@sjsu.edu
+   72  git config --global user.name
+   73  git config --global user.namekaramjeet kaur
+   74  cd ~/cs149
+   75  mkdir WS_bonus
+   76  cd WS_bonus
+   77  wget -O out.pdf https://tinyurl.com/yy94jltt
+   78  ls -latr
+   79  history > cmds.log
+   80  head cmds.log
+   81  git add cmds.log out.pdf
+   82  git commit -m "First commit for WS_bonus"
+   83  git config --global user.name "Karamjeet Kaur"
+   84  git config --global user.email "karamjeet.kaur@sjsu.edu"
+   85  git commit -m "First commit for WS_bonus"
+   86  # If your branch is 'master', rename to 'main' once:
+   87  git branch -M main
+   88  git push -u origin main
+   89  # If your branch is 'master', rename to 'main' once:
+   90  git branch -M main
+   91  git push -u origin main
+   92  # If your branch is 'master', rename to 'main' once:
+   93  git branch -M main
+   94  git push -u origin main
+   95  [200~cd ~/cs149          # go to the root of your class repo
+   96  git remote -v       # just to see the current URL
+   97  git remote set-url origin https://github.com/karamjeet2k/cs149.git
+   98  git remote -v
+   99  cd ~/cs149/WS_bonus
+  100  git branch -M main        # just to be sure branch name is main
+  101  git push -u origin main
+  102  https://github.com/karamjeet2k/cs149
+  103  cd ~/cs149/xv6-labs-2023
+  104  make qemu
+  105  cd ~/cs149/xv6-labs-2023
+  106  nano user/sleep.c
+  107  nano Makefile
+  108  cd ~/cs149/xv6-labs-2023
+  109  make qemu
+  110  cd ~/cs149/xv6-labs-2023
+  111  ls user/sleep.c
+  112  nano Makefile
+  113  make clean
+  114  make qemu
+  115  cd ~/cs149/xv6-labs-2023
+  116  ./grade-lab-util sleep
+  117  history > worksheet1.log
